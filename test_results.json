@@ -1,0 +1,19 @@
+{
+    "TestResults": [
+        {
+            "test_name": "Open DuckDuckGo",
+            "status": "Fail",
+            "screenshot": "title_fail_22-10-25_16-56-10.png"
+        },
+        {
+            "test_name": "Search in DuckDuckGo",
+            "status": "Pass",
+            "screenshot": "search_pass_22-10-25_16-56-10.png"
+        },
+        {
+            "test_name": "DuckDuckGo search button",
+            "status": "Pass",
+            "screenshot": "button_pass_22-10-25_16-56-10.png"
+        }
+    ]
+}

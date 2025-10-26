@@ -1,0 +1,49 @@
+import os
+
+# File to store completed days
+progress_file = "progress_365.txt"
+
+# Load completed days if file exists, else start with 25 days already completed
+if os.path.exists(progress_file):
+    with open(progress_file, "r") as f:
+        completed_days = set(map(int, f.read().split()))
+else:
+    # Pre-fill days 1–25 as completed
+    completed_days = set(range(1, 26))
+    with open(progress_file, "w") as f:
+        f.write(" ".join(map(str, sorted(completed_days))))
+
+# Function to update progress
+def update_progress(day):
+    if 1 <= day <= 365:
+        if day in completed_days:
+            print(f"⚠️ Day {day} is already marked as completed!")
+        else:
+            completed_days.add(day)
+            with open(progress_file, "w") as f:
+                f.write(" ".join(map(str, sorted(completed_days))))
+            print(f"✅ Day {day} marked as completed!")
+    else:
+        print("❌ Day must be between 1 and 365.")
+
+# Function to show progress bar
+def show_progress():
+    total_days = 365
+    done = len(completed_days)
+    percent = (done / total_days) * 100
+    bar_length = 30
+    filled_length = int(bar_length * done // total_days)
+    bar = "█" * filled_length + "░" * (bar_length - filled_length)
+    print(f"Progress: Day {done}/{total_days} → [{bar}] {percent:.2f}%")
+
+# --------------------------
+# Interactive input
+# --------------------------
+if __name__ == "__main__":
+    try:
+        day = int(input("Enter the day you completed (1–365): "))
+        update_progress(day)
+    except ValueError:
+        print("❌ Please enter a valid number.")
+    
+    show_progress()
